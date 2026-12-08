@@ -671,8 +671,8 @@ module Actionable
     extend Actionable::Introspection
     extend Actionable::DeclarationMacros
     extend Actionable::TypedOutcomes
-    extend Actionable::Rails::Transactions
     extend Actionable::Job::RetryMacro
+    extend Actionable::Rails::Transactions
     GEM_FAILURE_CODES: ::Array[Symbol]
     CODE_FORMAT: Regexp
     SHARED_STATE: ::Array[Symbol]
@@ -900,6 +900,12 @@ module Actionable
     # _@param_ `result`
     def self.own_result: (Actionable::Result result) -> Actionable::Result
 
+    # _@param_ `enabled`
+    def self.honor_retry_metadata: (?enabled: bool) -> bool
+
+    # _@return_ — set here, else the nearest ancestor's, else +true+
+    def self.honor_retry_metadata?: () -> bool
+
     # Wraps every run in +model.transaction(**options)+.
     # 
     # _@param_ `model` — the model whose connection owns the transaction
@@ -911,12 +917,6 @@ module Actionable
 
     # _@return_ — +{model:, options:}+ from the nearest class that declared one, +nil+ when none did
     def self.transaction_config: () -> ::Hash[Symbol, Object]?
-
-    # _@param_ `enabled`
-    def self.honor_retry_metadata: (?enabled: bool) -> bool
-
-    # _@return_ — set here, else the nearest ancestor's, else +true+
-    def self.honor_retry_metadata?: () -> bool
 
     # _@return_ — the result recorded so far
     attr_reader result: Actionable::Result?
