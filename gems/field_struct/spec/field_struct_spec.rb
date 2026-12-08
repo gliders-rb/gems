@@ -2,7 +2,7 @@
 
 RSpec.describe FieldStruct do
   it 'has a version' do
-    expect(FieldStruct::VERSION).to eq('1.0.0.pre1')
+    expect(FieldStruct::VERSION).to eq('1.0.0')
   end
 
   it 'exposes the FILTERED placeholder' do

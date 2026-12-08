@@ -1,6 +1,6 @@
 ---
 title: "Reference"
-description: "Exact behaviour of every field_struct and actionable macro, method, option and error, checked against the 1.0.0.pre1 and 2.0.0.pre1 code in this repository."
+description: "Exact behaviour of every field_struct and actionable macro, method, option and error, checked against the 1.0.0 and 2.0.0 code in this repository."
 sidebar:
   label: "Overview"
   order: 1
@@ -10,11 +10,11 @@ Come here to look something up. A page takes one topic and covers all of it: opt
 
 ## Versions covered
 
-These pages describe field_struct 1.0.0.pre1 and actionable-rb 2.0.0.pre1. The block below is a checked example too, so the build fails if the versions named here drift from the code.
+These pages describe field_struct 1.0.0 and actionable-rb 2.0.0. The block below is a checked example too, so the build fails if the versions named here drift from the code.
 
 ```ruby run title="versions.rb"
-FieldStruct::VERSION   # => '1.0.0.pre1'
-Actionable::VERSION    # => '2.0.0.pre1'
+FieldStruct::VERSION   # => '1.0.0'
+Actionable::VERSION    # => '2.0.0'
 ```
 
 If a page and the code disagree, the code wins and the page has a bug. Where a spec leaves a question open, the page says that and doesn't guess.

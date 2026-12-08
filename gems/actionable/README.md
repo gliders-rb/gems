@@ -5,7 +5,7 @@ the steps, write each one as an ordinary method, and call `.run`. A run returns 
 `Failure` or `Skipped`, each with a code, a message, structured errors, a typed output and a history.
 
 ```ruby
-gem 'actionable-rb', '~> 2.0.0.pre1'
+gem 'actionable-rb', '~> 2.0'
 ```
 
 It's a pre-release, so the constraint names the pre-release version. Ruby 3.3 or newer. You `require 'actionable'` (the gem is `actionable-rb` because the short name belongs to another

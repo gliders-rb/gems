@@ -4,7 +4,7 @@ require 'rbconfig'
 
 RSpec.describe Actionable do
   it 'AC-I11: loads from the gem-named shim and exposes a version' do
-    expect(Actionable::VERSION).to eq('2.0.0.pre1')
+    expect(Actionable::VERSION).to eq('2.0.0')
     expect(Gem::Specification.load(File.expand_path('../actionable-rb.gemspec', __dir__)).name).to eq('actionable-rb')
   end
 

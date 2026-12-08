@@ -3,5 +3,5 @@
 module FieldStruct
   # The gem version.
   # @return [::String]
-  VERSION = '1.0.0.pre1'
+  VERSION = '1.0.0'
 end

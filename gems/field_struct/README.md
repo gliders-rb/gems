@@ -4,7 +4,7 @@ Typed plain Ruby objects. You declare a field's name, type and options. Every as
 what's wrong with it, and leaves the object usable. Nothing raises just because the input was bad.
 
 ```ruby
-gem 'field_struct', '~> 1.0.0.pre1'
+gem 'field_struct', '~> 1.0'
 ```
 
 It's a pre-release, so the constraint names the pre-release version. Ruby 3.3 or newer. Runtime dependencies: `oj`, `bigdecimal`, `tzinfo`. ActiveSupport and ActiveModel are never required.

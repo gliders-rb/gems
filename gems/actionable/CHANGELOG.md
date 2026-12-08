@@ -5,6 +5,10 @@ and the gem follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0]
+
+First stable release of the line. Changes since the pre-release:
+
 ### Added
 
 - `Actionable.register_step_option(name, owner:)` and `Actionable.registered_step_options`: an adapter or app

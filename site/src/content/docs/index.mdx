@@ -103,14 +103,14 @@ A skip stops the run like `fail!` does, so `fire` never runs for an empty kiln. 
 
 ## Install
 
-Both gems go in your Gemfile. They are pre-releases for now, so the constraint names the pre-release version.
+Both gems go in your Gemfile.
 
 ```ruby
-gem 'field_struct', '~> 1.0.0.pre1'
-gem 'actionable-rb', '~> 2.0.0.pre1'
+gem 'field_struct', '~> 1.0'
+gem 'actionable-rb', '~> 2.0'
 ```
 
-The second gem is `actionable-rb` because another project owns the short name, but you still `require 'actionable'`. Both need Ruby 3.3 or newer. This site documents field_struct 1.0.0.pre1 and actionable-rb 2.0.0.pre1, and CI executes every runnable example on it, the two above included, against those versions. A wrong `# =>` comment fails the build.
+The second gem is `actionable-rb` because another project owns the short name, but you still `require 'actionable'`. Both need Ruby 3.3 or newer. This site documents field_struct 1.0.0 and actionable-rb 2.0.0, and CI executes every runnable example on it, the two above included, against those versions. A wrong `# =>` comment fails the build.
 
 ## Adapters
 
