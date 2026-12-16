@@ -11,6 +11,8 @@ Three things come with the Rails adapter: `transactional`, `after_commit` and `P
 require 'actionable/rails'
 ```
 
+In a Rails app, put this line in `config/initializers/actionable.rb` so the adapter loads before your action classes use `transactional`.
+
 ActiveModel and ActiveSupport's string inflections are required. Transactions want ActiveRecord 7.1 or newer, `after_commit` wants 7.2 or newer, and a no-op `Railtie` loads whenever `Rails::Railtie` exists.
 
 :::note

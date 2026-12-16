@@ -13,6 +13,7 @@ The examples here are plain code, because the site's bundle has no ActiveRecord.
 ## 1. Load the adapter and wrap the action
 
 The adapter is opt-in. `transactional` takes the model whose connection holds the transaction, either as a class or by name. You need ActiveRecord 7.1 or newer, and 7.2 for `after_commit`.
+In a Rails app, put the require in `config/initializers/actionable.rb` so it runs before your action classes use `transactional`.
 
 ```ruby
 require 'actionable/rails'
