@@ -73,7 +73,7 @@ step(target, **options)
 |---|---|---|
 | `if:` | all steps | run only when the guard is truthy |
 | `unless:` | all steps | skip when the guard is truthy |
-| `input:` | action steps | names of instance variables to pass to the child |
+| `input:` | action steps | names of instance variables to pass to the child, or a Hash of child keyword to source |
 | `expose:` | action steps | narrow the child's output fields copied back |
 | `desc:` | all steps and hooks | a description for people, a String (see [Descriptions](/reference/actionable/batches-and-introspection/#descriptions)) |
 
@@ -243,6 +243,45 @@ end
 IssueBoarding.run.message # => "held=true deck=upper"
 IssueBoarding.steps.first.kind # => :action
 ```
+
+### Mapped input
+
+When the child's keyword isn't named like the parent's variable, give `input:` a Hash from child keyword to source. A Symbol or String source names a parent instance variable. A callable source is called with the parent each time the step runs, and what it returns is passed, which is how you send a fixed or computed value. Plain names and Hashes can share one Array, and keywords go out in the order you write them.
+
+```ruby run
+class WaterBed < Actionable::Action
+  input do
+    required :bed, :string
+    required :litres, :integer
+    required :timer, :boolean
+  end
+  output { required :plan, :string }
+
+  step :pour
+
+  private
+
+  def pour = @plan = "#{input.litres}L on #{input.bed}, timer=#{input.timer}"
+end
+
+class TendGreenhouse < Actionable::Action
+  output { required :plan, :string }
+
+  step :survey
+  step WaterBed, input: [:litres, { bed: :driest, timer: ->(_parent) { true } }]
+
+  private
+
+  def survey
+    @driest = 'tomatoes'
+    @litres = 4
+  end
+end
+
+TendGreenhouse.run.plan # => "4L on tomatoes, timer=true"
+```
+
+A source that is neither a name nor a callable, a Hash key that isn't a Symbol or String, or a keyword given twice raises `ArgumentError` when the step is declared, naming the action and the step, for example `TendGreenhouse#WaterBed: input: passes litres: twice`.
 
 When the child fails, the parent fails too and stops. It takes over the child's code, message, errors and metadata directly, never passing through its own `fail`. A parent that declares any failure code has to declare every non-gem code its children can fail with, otherwise `DefinitionError` is raised, while the gem's own `:invalid_input` and `:invalid_output` pass through freely. A child's skip doesn't count as an outcome for the parent, which carries on as it would after a success. If the parent measures, the child's history is attached to the matching step record (see [Hooks and history](/reference/actionable/hooks-and-history/)).
 

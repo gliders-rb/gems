@@ -469,6 +469,9 @@ module Actionable
       # _@return_ — the instance methods the run-start check demands
       def required_methods: () -> ::Array[Symbol]
 
+      # _@return_ — why the step's +input:+ can't be used; only an action step reads +input:+
+      def input_problem: () -> String?
+
       # _@param_ `instance`
       # 
       # _@return_ — whether an +if:+ or +unless:+ guard opts this step out
@@ -558,12 +561,15 @@ module Actionable
 
       def kind: () -> Symbol
 
-      # Runs the child with the +input:+ ivars as keywords, then absorbs or adopts its result.
+      # Runs the child with the +input:+ keywords, then absorbs or adopts its result.
       # 
       # _@param_ `instance` — the parent
       # 
       # _@return_ — the absorbed fields (incidental), nil when the child failed
       def call: (Actionable::Action _instance) -> ::Hash[Symbol, Object]?
+
+      # _@return_ — why +input:+ can't be used, nil when it can; the declaring action raises it, by name
+      attr_reader input_problem: String?
     end
 
     # Calls an instance method of the action, public or private.
@@ -685,7 +691,9 @@ module Actionable
     # Step sets adapters add (the Rails +after_commit+ hooks); kept on +Action+ itself.
     def self.adapter_step_sets: () -> ::Array[Symbol]
 
-    # Declares a step: a method name, or a child action class (+input:+ and +expose:+ options).
+    # Declares a step: a method name, or a child action class (+input:+ and +expose:+ options). An action step's
+    # +input:+ lists parent instance variables to pass as same-named keywords, or maps child keyword to source in a
+    # Hash, where the source is an instance variable name or a callable given the parent.
     # 
     # _@param_ `target`
     # 
@@ -1199,7 +1207,7 @@ module Actionable
   module StepOptions
     CORE: ::Array[Symbol]
 
-    # Raises when +step+ carries a key nothing reads, or a +desc:+ that is not a String.
+    # Raises when +step+ carries a key nothing reads, a +desc:+ that is not a String, or a malformed +input:+.
     # 
     # _@param_ `action` — the declaring action
     # 
@@ -1214,6 +1222,13 @@ module Actionable
                        ::Hash[Symbol, String] registered,
                        String label
                      ) -> void
+
+    # _@param_ `action`
+    # 
+    # _@param_ `step`
+    # 
+    # _@param_ `label`
+    def self.check_input!: (Class action, Actionable::Steps::Base step, String label) -> void
 
     # _@param_ `action`
     # 

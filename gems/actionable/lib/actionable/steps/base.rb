@@ -33,6 +33,9 @@ module Actionable
       # @return [Array<Symbol>] the instance methods the run-start check demands
       def required_methods = []
 
+      # @return [String, nil] why the step's +input:+ can't be used; only an action step reads +input:+
+      def input_problem = nil
+
       # @param instance [Actionable::Action]
       # @return [Boolean] whether an +if:+ or +unless:+ guard opts this step out
       def skip?(instance)

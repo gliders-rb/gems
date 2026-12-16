@@ -10,6 +10,7 @@ layout_token
 layout_changed!
 Actionable::Steps::Base#call
 Actionable::Steps::Base#required_methods
+Actionable::Steps::Base#input_problem
 Actionable::Steps::Base#skip?
 Actionable::Steps::Case#call
 Actionable::Steps::Case#required_methods

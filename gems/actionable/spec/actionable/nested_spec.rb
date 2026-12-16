@@ -198,6 +198,83 @@ RSpec.describe 'Nested action steps' do
     expect(parent.steps.first).to be_a(Actionable::Steps::Action)
   end
 
+  describe 'mapped input' do
+    let(:kiln) do
+      seen = []
+      named_action('NestedKiln') do
+        define_method(:initialize) { |**kw| seen << kw }
+      end
+      seen
+    end
+
+    it 'AC-B#nestedmap: a Hash renames keywords; a callable gets the parent and runs each time' do
+      kiln
+      calls = 0
+      parent = build_action do
+        define_method(:initialize) { |glaze: 'ash'| @glaze = glaze }
+        step NestedKiln, input: { finish: :glaze, cone: lambda { |action|
+          calls += 1
+          action.instance_variable_get(:@glaze).length
+        } }
+      end
+      parent.run(glaze: 'celadon')
+      parent.run
+      expect(kiln).to eq([{ finish: 'celadon', cone: 7 }, { finish: 'ash', cone: 3 }])
+      expect(calls).to eq(2)
+    end
+
+    it 'AC-B#nestedmap: plain names and Hash entries mix in one Array, in the order written; unset passes nil' do
+      kiln
+      parent = build_action do
+        define_method(:initialize) { @glaze = 'tenmoku' }
+        step NestedKiln, input: [:glaze, { 'finish' => 'glaze', shelf: :nowhere }]
+      end
+      parent.run
+      expect(kiln).to eq([{ glaze: 'tenmoku', finish: 'tenmoku', shelf: nil }])
+      expect(kiln.first.keys).to eq(%i[glaze finish shelf])
+    end
+
+    it 'AC-B#nestedmap: a mapped action step still absorbs, adopts failures and reports its options' do
+      child
+      parent = parent_with(child, input: { berth: :dock }) do
+        define_method(:initialize) { @dock = 'b' }
+      end
+      expect(parent.run.output[:line]).to eq(2)
+      expect(parent.describe[:steps].first[:options]).to eq(input: { berth: :dock })
+    end
+
+    it 'AC-B#nestedmap: a case branch takes mapped input too' do
+      kiln
+      parent = build_action do
+        define_method(:initialize) { @glaze = 'shino' }
+        case_step(:pick) { on(:fire, NestedKiln, input: { finish: :glaze }) }
+        private
+
+        def pick = :fire
+      end
+      parent.run
+      expect(kiln).to eq([{ finish: 'shino' }])
+    end
+
+    it 'AC-B#nestedmap: a source that is not a name or callable raises at declaration, naming action and step' do
+      kiln
+      expect { named_action('NestedBadSource') { step NestedKiln, input: { cone: 6 } } }
+        .to raise_error(ArgumentError, 'NestedBadSource#NestedKiln: input: cone: takes an instance variable name ' \
+                                       '(Symbol or String) or a callable, got Integer (6)')
+      expect { named_action('NestedBadEntry') { step NestedKiln, input: [:glaze, 6] } }
+        .to raise_error(ArgumentError, 'NestedBadEntry#NestedKiln: input: takes names (Symbol or String) or a ' \
+                                       'Hash of keyword => source, got Integer (6)')
+      expect { named_action('NestedBadKey') { step NestedKiln, input: { 6 => :glaze } } }
+        .to raise_error(ArgumentError, 'NestedBadKey#NestedKiln: input: keyword 6 is not a Symbol or String')
+    end
+
+    it 'AC-B#nestedmap: a keyword given twice raises at declaration' do
+      kiln
+      expect { named_action('NestedTwice') { step NestedKiln, input: [:glaze, { glaze: :other }] } }
+        .to raise_error(ArgumentError, 'NestedTwice#NestedKiln: input: passes glaze: twice')
+    end
+  end
+
   describe 'the record seam' do
     before { Actionable::Runner.prepend(NestedSpy) }
 

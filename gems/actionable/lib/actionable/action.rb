@@ -48,7 +48,9 @@ module Actionable
         @adapter_step_sets ||= []
       end
 
-      # Declares a step: a method name, or a child action class (+input:+ and +expose:+ options).
+      # Declares a step: a method name, or a child action class (+input:+ and +expose:+ options). An action step's
+      # +input:+ lists parent instance variables to pass as same-named keywords, or maps child keyword to source in a
+      # Hash, where the source is an instance variable name or a callable given the parent.
       #
       # @param target [Symbol, String, Class]
       # @param options [Object] +if:+ / +unless:+, and for an action step +input:+ / +expose:+

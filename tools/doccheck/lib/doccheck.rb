@@ -139,6 +139,24 @@ module DocCheck
     !section.nil? && section.lines.any? { |line| !line.strip.empty? }
   end
 
+  # @param changelog [String]
+  # @return [Array<String>] the version names of its +## [x]+ headings, +Unreleased+ left out
+  def released_versions(changelog)
+    changelog.scan(/^## \[([^\]\n]+)\]/).flatten - ['Unreleased']
+  end
+
+  # Whether the CHANGELOG has a version heading the one at +base+ lacked: the change cuts a release, so its entries
+  # moved out of +[Unreleased]+ on purpose.
+  #
+  # @param root [String] the gem directory
+  # @param base [String] a git revision
+  # @param changelog [String] the current CHANGELOG
+  # @return [Boolean]
+  def release_cut?(root, base, changelog)
+    before, status = Open3.capture2e('git', 'show', "#{base}:./CHANGELOG.md", chdir: root)
+    status.success? && !(released_versions(changelog) - released_versions(before)).empty?
+  end
+
   # A message when +lib/+ changed since +base+ and the CHANGELOG has no +[Unreleased]+ entry (SH-B75).
   #
   # @param root [String] the gem directory
@@ -152,7 +170,8 @@ module DocCheck
     end
 
     changed, = Open3.capture2e('git', 'diff', '--name-only', '--relative', base, '--', 'lib', chdir: root)
-    return nil if changed.strip.empty? || unreleased_entry?(File.read(File.join(root, 'CHANGELOG.md')))
+    changelog = File.read(File.join(root, 'CHANGELOG.md'))
+    return nil if changed.strip.empty? || unreleased_entry?(changelog) || release_cut?(root, base, changelog)
 
     "lib/ changed since #{base} but CHANGELOG.md has no entry under [Unreleased]:\n#{changed}"
   end

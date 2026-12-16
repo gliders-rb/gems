@@ -8,7 +8,7 @@ sidebar:
 
 In this tutorial we build the booking side of a mountain hut network. We start with a typed `Hut`, nest it into bookings and JSON, write the action that reserves places, handle what goes wrong, split the work into small actions, and put the result behind a controller, a job and a spec.
 
-Checked against `field_struct` 1.0.0 and `actionable-rb` 2.0.0, the versions in this repository.
+Checked against `field_struct` 1.0.0 and `actionable-rb` 2.1.0, the versions in this repository.
 
 ## The six chapters
 

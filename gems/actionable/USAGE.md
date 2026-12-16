@@ -484,6 +484,10 @@ A child failure becomes the parent's failure and halts it: the code, message, er
 parent must declare the code if it declares any. A child skip is a non-event for the parent, which keeps going. A
 measuring parent attaches the child's history to its step record.
 
+When the names differ, `input:` takes a Hash from child keyword to source: a Symbol or String names a parent instance
+variable, and a callable is called with the parent and its result passed. `step Claim, input: [:deck, { berth: :seat,
+note: ->(_parent) { 'aft' } }]` calls `Claim.run(deck: @deck, berth: @seat, note: 'aft')`.
+
 ```ruby run
 require 'actionable'
 

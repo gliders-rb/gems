@@ -64,6 +64,27 @@ ClearDeparture.steps.map(&:kind)   # => [:method, :action, :method]
 
 Values cross over as instance variables, which is why `prepare` sets `@manifest`. An unset variable goes out as `nil`, and a field the child leaves unset never overwrites one the parent already holds.
 
+When the child calls a value something else, map it instead of copying it into a new variable. A Hash in `input:` goes from the child's keyword to the parent's variable, and a lambda in its place sends whatever it returns:
+
+```ruby run
+class ClearDock < Actionable::Action
+  input { required :vessel, :string }
+  output { required :bay_label, :string }
+
+  step :prepare
+  step WeighCargo, input: { manifest: :paperwork }, expose: %i[bay_label]
+  step :depart
+
+  private
+
+  def prepare = @paperwork = "#{input.vessel.downcase}.csv"
+
+  def depart = succeed("cleared #{input.vessel}")
+end
+
+ClearDock.run(vessel: 'Tern').bay_label   # => "tern.csv#deck2"
+```
+
 ## 3. Let a child failure stop the parent
 
 When the child fails, the parent fails the same way: same code, message, errors and metadata, and none of the later steps run. The parent must declare every code its children can fail with. If it doesn't, the run raises `DefinitionError`.

@@ -1,7 +1,7 @@
 # Rule to spec map
 
 Every `AC-B#` behaviour rule and the spec files holding a tagged example for it.
-Written by the slice 13 conformance sweep: 198 rules (197 bullets plus the inline allowss), all with at least one tagged example.
+Written by the slice 13 conformance sweep: 199 rules (198 bullets plus the inline allowss), all with at least one tagged example.
 
 | Rule | Spec files |
 |---|---|
@@ -81,6 +81,7 @@ Written by the slice 13 conformance sweep: 198 rules (197 bullets plus the inlin
 | caserequired | spec/actionable/case_step_spec.rb |
 | casekind | spec/actionable/case_step_spec.rb |
 | nestedrun | spec/actionable/nested_spec.rb |
+| nestedmap | spec/actionable/nested_spec.rb |
 | nestedabsorb | spec/actionable/nested_spec.rb |
 | nestedfail | spec/actionable/declared_outcomes_spec.rb, spec/actionable/nested_spec.rb |
 | nesteddeclare | spec/actionable/declared_outcomes_spec.rb |

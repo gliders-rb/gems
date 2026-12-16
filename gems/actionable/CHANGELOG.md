@@ -5,6 +5,19 @@ and the gem follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.0]
+
+### Added
+
+- An action step's `input:` maps keywords: `step Child, input: [:deck, { berth: :seat, note: ->(_parent) { 'aft' } }]`
+  calls `Child.run(deck: @deck, berth: @seat, note: 'aft')`. A Hash goes from child keyword to source: a parent
+  instance variable name, or a callable given the parent on each run. Plain names and Hashes mix in one Array.
+
+### Fixed
+
+- A malformed `input:` (a Hash before this release, an entry that isn't a name, a bad source, a keyword given twice)
+  raises `ArgumentError` naming the action and step when it is declared, instead of a `NoMethodError`.
+
 ## [2.0.0]
 
 First stable release of the line. Changes since the pre-release:

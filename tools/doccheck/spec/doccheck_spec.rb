@@ -142,6 +142,22 @@ RSpec.describe DocCheck do
       end
     end
 
+    it 'SH-B75: is nil when the change cuts a release, a version heading the base did not have' do
+      repo do |dir|
+        File.write(File.join(dir, 'lib/hive.rb'), "# two\n")
+        File.write(File.join(dir, 'CHANGELOG.md'), "## [Unreleased]\n\n## [1.1.0]\n\n- Swarms\n\n## [1.0.0]\n")
+        expect(described_class.changelog_failure(dir, base: 'base')).to be_nil
+      end
+    end
+
+    it 'SH-B75: still fails when an old version section is edited but nothing is released' do
+      repo do |dir|
+        File.write(File.join(dir, 'lib/hive.rb'), "# two\n")
+        File.write(File.join(dir, 'CHANGELOG.md'), "## [Unreleased]\n\n## [1.0.0]\n\n- Late note\n")
+        expect(described_class.changelog_failure(dir, base: 'base')).to include('[Unreleased]', 'lib/hive.rb')
+      end
+    end
+
     it 'SH-B75: is nil, with a note, when the base does not resolve' do
       repo do |dir|
         expect { expect(described_class.changelog_failure(dir, base: 'nope/main')).to be_nil }
